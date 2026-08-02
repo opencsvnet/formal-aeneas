@@ -8,15 +8,20 @@ logic is translated to Lean (`OpencsvKernel.lean`, generated — do not edit)
 and proved to refine pure specifications, complementing the model-level
 proofs in `../formal`.
 
-Toolchain: Lean `v4.31.0` (`lean-toolchain`), Lake. The aeneas Lean library
-is currently required **by absolute path** (a local spike install); switch
-`lakefile.toml` to a git require (pinning the aeneas commit) when the repo
-home is decided.
+Toolchain: Lean `v4.31.0` (`lean-toolchain`), Lake. The Aeneas Lean library is
+fetched from `AeneasVerif/aeneas` at pinned revision
+`daa85d7e89400fa978be83fedbc7e475a83f0889`; a clean checkout needs no local
+spike path.
 
 ```
 lake build                  # build all modules
 bash scripts/axiom-audit.sh # verify the axiom audit matches the baseline
+python3 scripts/gen-axiom-table.py # render the public audit fragment
 ```
+
+CI also rejects any `sorry` or `admit` in tracked Lean sources and restores
+the mathlib cache before building. A successful run uploads the audit baseline,
+public HTML fragment, manifest, and Lean toolchain as a 90-day receipt.
 
 ## The four refinement theorems
 
@@ -31,7 +36,7 @@ Supporting structure:
 
 - `OpencsvKernel.lean` — charon/Aeneas output for the whole kernel
   (`--preset=aeneas --opaque opencsv_kernel::hash --exclude opencsv_kernel::interop`).
-- `Refinement.lean` — T1/T2: binding and well-formedness against the model.
+- `Refinement.lean` — shared T1 binding theorem and T2 well-formedness theorem.
 - `Spec1.lean` — `truncate24` spec (warm-up loop pattern), WP glue
   (`spec_transport`).
 - `Spec2.lean` — pure spec infrastructure: `specOccurrence`,

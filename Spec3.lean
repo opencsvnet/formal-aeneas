@@ -269,6 +269,8 @@ theorem first_occurrence_none_no_occurrence (H : BindHashFn)
 -- Axiom audit: printed at build time, checked against `axiom-audit.txt`
 -- by `scripts/axiom-audit.sh`.
 #print axioms first_occurrence_spec
+#print axioms specFirstOccList_bridge
+#print axioms specFirstOccList_none
 #print axioms first_occurrence_iff_isFirstOccurrence
 #print axioms first_occurrence_none_no_occurrence
 

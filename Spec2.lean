@@ -45,18 +45,6 @@ per-entry occurrence: the record binds `raw` under the entry's ctx). -/
 def entryOccurrence (H : BindHashFn) (raw : Array Std.U8 32#usize) (e : types.Entry) : Bool :=
   decide (specOccurrence (specTruncate24 (H raw e.ctx)) e.«record»)
 
-/-- **Translated `binding` = model binding** (T1, reused from Refinement.lean
-style): if the opaque `hash_bind` behaves as `H`, the translated `binding`
-is exactly `truncate24 ∘ H`. -/
-theorem binding_eq_spec (H : BindHashFn)
-    (hH : ∀ raw ctx, hash.hash_bind raw ctx = ok (H raw ctx))
-    (raw ctx : Array Std.U8 32#usize) :
-    binding.binding raw ctx = binding.truncate24 (H raw ctx) := by
-  rw [binding.binding, hH]
-  show Aeneas.Std.bind (ok (H raw ctx)) (fun d => binding.truncate24 d)
-    = binding.truncate24 (H raw ctx)
-  rw [Aeneas.Std.bind_ok]
-
 /-- Spec-judgment glue: a program satisfying the singleton post is exactly
 `ok` of the value. -/
 theorem spec_eq_of_spec {α : Type} {P : Result α} {v : α} (h : P ⦃ x => x = v ⦄) : P = ok v := by
@@ -180,5 +168,8 @@ theorem well_formed_pure_spec (H : BindHashFn)
       by_cases h1 : ps.val[1] = spec
       · simp_all [List.getElem?_eq_getElem]
       · simp_all [List.getElem?_eq_getElem]
+
+#print axioms array_eq_decide_spec
+#print axioms well_formed_pure_spec
 
 end opencsv_kernel

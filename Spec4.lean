@@ -790,7 +790,9 @@ theorem audit_equation (asset_id : Array Std.U8 24#usize) (height : Std.U64)
 
 -- Axiom audit: printed at build time, checked against `axiom-audit.txt`
 -- by `scripts/axiom-audit.sh`.
+#print axioms supply_loop_spec
 #print axioms supply_spec
+#print axioms supply_fold_split
 #print axioms audit_equation
 
 end opencsv_kernel

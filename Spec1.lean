@@ -1,5 +1,4 @@
-import Aeneas
-import OpencsvKernel
+import Refinement
 
 open Aeneas Aeneas.Std Result
 
@@ -9,9 +8,6 @@ local macro_rules
 | `(tactic| get_elem_tactic) => `(tactic| grind)
 
 namespace opencsv_kernel
-
-/-- Concrete hash standing for `H("bind" ∥ raw ∥ ctx)`. -/
-abbrev BindHashFn := Array Std.U8 32#usize → Array Std.U8 32#usize → Array Std.U8 32#usize
 
 /-- **Pure spec of `truncate24`**: the first 24 bytes of the digest. -/
 def specTruncate24 (d : Array Std.U8 32#usize) : Array Std.U8 24#usize :=
@@ -108,5 +104,8 @@ theorem truncate24_spec (d : Array Std.U8 32#usize) :
   show out' = specTruncate24 d
   unfold specTruncate24
   exact Subtype.ext hval
+
+#print axioms truncate24_loop_spec
+#print axioms truncate24_spec
 
 end opencsv_kernel

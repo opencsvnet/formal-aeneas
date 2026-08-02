@@ -14,7 +14,29 @@ jobs:
         run: |
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore Lean dependency cache
+        run: lake exe cache get
+      - name: Reject unfinished proofs
+        run: |
+          if grep -R --line-number --include='*.lean' --exclude-dir=.lake \
+              -E '(^|[^[:alnum:]_])(sorry|admit)([^[:alnum:]_]|$)' .; then
+            echo "unfinished Lean proof found" >&2
+            exit 1
+          fi
       - name: lake build
         run: lake build
       - name: Axiom audit gate
         run: bash scripts/axiom-audit.sh
+      - name: Generate public audit fragment
+        run: python3 scripts/gen-axiom-table.py --output axiom-table.html
+      - name: Upload reproducibility receipt
+        uses: actions/upload-artifact@v4
+        with:
+          name: formal-aeneas-audit-${{ github.sha }}
+          path: |
+            axiom-audit.txt
+            axiom-table.html
+            lake-manifest.json
+            lean-toolchain
+          if-no-files-found: error
+          retention-days: 90
