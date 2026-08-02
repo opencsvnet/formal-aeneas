@@ -1,0 +1,7 @@
+'opencsv_kernel.audit_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'opencsv_kernel.binding_eq_spec' depends on axioms: [propext, Classical.choice, Quot.sound, hash.hash_bind]
+'opencsv_kernel.first_occurrence_iff_isFirstOccurrence' depends on axioms: [propext, Classical.choice, Quot.sound, hash.hash_bind]
+'opencsv_kernel.first_occurrence_none_no_occurrence' depends on axioms: [propext, Classical.choice, Quot.sound, hash.hash_bind]
+'opencsv_kernel.first_occurrence_spec' depends on axioms: [propext, Classical.choice, Quot.sound, hash.hash_bind]
+'opencsv_kernel.supply_spec' depends on axioms: [propext, Classical.choice, Quot.sound, I128.Insts.CoreConvertFromU64.from]
+'opencsv_kernel.well_formed_spec' depends on axioms: [propext, Classical.choice, Quot.sound, hash.hash_bind]

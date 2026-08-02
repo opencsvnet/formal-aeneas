@@ -1,0 +1,26 @@
+name = "formalAeneas"
+defaultTargets = ["OpencsvKernel", "Refinement", "Spec1", "Spec2", "Spec3", "Spec4"]
+
+# NOTE: for now the aeneas Lean library is required by absolute path (the
+# spike install). Switch to a git require when the repo home is decided.
+[[require]]
+name = "aeneas"
+path = "/tmp/aeneas-spike/aeneas/backends/lean"
+
+[[lean_lib]]
+name = "OpencsvKernel"
+
+[[lean_lib]]
+name = "Refinement"
+
+[[lean_lib]]
+name = "Spec1"
+
+[[lean_lib]]
+name = "Spec2"
+
+[[lean_lib]]
+name = "Spec3"
+
+[[lean_lib]]
+name = "Spec4"
