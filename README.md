@@ -8,6 +8,23 @@ logic is translated to Lean (`OpencsvKernel.lean`, generated — do not edit)
 and proved to refine pure specifications, complementing the model-level
 proofs in `../formal`.
 
+## Test USD v2 scope
+
+The 2026-08-11 Test USD v2 reset does not change `opencsv-kernel`'s pure
+binding, occurrence, first-occurrence, or supply functions, so no generated
+Aeneas theorem is rewritten or claimed as new. The reset changes application
+deployment state and strict digest serialization outside this kernel:
+generation-2 accounts, new derivation domains, checkpoint version 4, and
+canonical eight-limb BabyBear decoding.
+
+Byte-representation uniqueness is proved in
+`opencsv-formal/OpenCsv/Encoding.lean`, whose CI pins the exact Rust modulus,
+strict decoder, canonical randomness generation, and deployment constants.
+This repository continues to prove the separate Rust-kernel-to-pure-spec
+refinement layer. Keeping those ledgers distinct prevents an unchanged kernel
+proof from being misreported as a proof of serde, wallet migration, or Signal
+backup behavior.
+
 Toolchain: Lean `v4.31.0` (`lean-toolchain`), Lake. The Aeneas Lean library is
 fetched from `AeneasVerif/aeneas` at pinned revision
 `daa85d7e89400fa978be83fedbc7e475a83f0889`; a clean checkout needs no local
